@@ -23,6 +23,10 @@ jobs:
           mkdir -p _site
           unzip -q github-football-site.zip -d _site
           cp index.html _site/index.html
+          find _site -type f | sort
+          mkdir -p _site/assets
+          find _site -type f -name '*.mp3' ! -path '_site/assets/*' -exec cp -n {} _site/assets/ \;
+          ls -la _site/assets || true
           test -f _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
