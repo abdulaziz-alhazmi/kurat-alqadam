@@ -20,14 +20,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip game
         run: |
-          mkdir -p _site
+          mkdir -p _site/assets
           unzip -q github-football-site.zip -d _site
           cp index.html _site/index.html
-          find _site -type f | sort
-          mkdir -p _site/assets
-          find _site -type f -name '*.mp3' ! -path '_site/assets/*' -exec cp -n {} _site/assets/ \;
-          ls -la _site/assets || true
+          cp assets/*.mp3 _site/assets/
+          ls -la _site/assets
           test -f _site/index.html
+          test -f _site/assets/omar-long-pre.mp3
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
